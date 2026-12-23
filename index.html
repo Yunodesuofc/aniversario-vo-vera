@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Aniversário, Vó Vera</title>
+  <title>Feliz Aniversário, Vó!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,12 +14,14 @@
     :root {
       --fundo: #fdf7f0;
       --cartao: #fffdf9;
+      --envelope: #f3e2cf;
+      --envelope-aba: #ead2b8;
       --destaque: #b86f52;
       --destaque-hover: #9d593e;
       --dourado: #d4a359;
       --texto: #3d2c24;
       --texto-suave: #6a5246;
-      --borda: #ead7c5;
+      --borda: #e6d1bc;
       --escala-fonte: 1;
     }
 
@@ -69,9 +71,11 @@
     }
 
     .btn-fonte:focus-visible,
-    .btn-principal:focus-visible {
+    .btn-principal:focus-visible,
+    .btn-secundario:focus-visible,
+    .envelope:focus-visible {
       outline: 3px solid var(--dourado);
-      outline-offset: 3px;
+      outline-offset: 4px;
     }
 
     .cartao {
@@ -88,12 +92,6 @@
       margin-top: 34px;
     }
 
-    .flor-topo {
-      font-size: 2.6rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
     .subtitulo {
       color: var(--destaque);
       font-weight: 700;
@@ -107,229 +105,8 @@
       font-family: "Lora", Georgia, serif;
       font-size: 2.1em;
       color: var(--texto);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.25;
     }
 
     .intro {
-      color: var(--texto-suave);
-      margin-bottom: 26px;
-    }
-
-    .divisor {
-      width: 90px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--dourado), transparent);
-      margin: 22px auto;
-      border-radius: 4px;
-    }
-
-    .btn-principal {
-      background: var(--destaque);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 18px 34px;
-      font-size: 1.05em;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(184, 111, 82, 0.3);
-      transition: transform 0.2s ease, background 0.2s ease;
-      font-family: "Nunito", Arial, sans-serif;
-    }
-
-    .btn-principal:hover {
-      background: var(--destaque-hover);
-      transform: translateY(-2px);
-    }
-
-    .carta {
-      display: none;
-      text-align: left;
-      margin-top: 24px;
-      animation: aparecer 0.8s ease forwards;
-    }
-
-    .carta.aberta {
-      display: block;
-    }
-
-    .carta p {
-      margin-bottom: 18px;
-      color: var(--texto);
-    }
-
-    .destaque-box {
-      background: #fbf2e8;
-      border-left: 5px solid var(--dourado);
-      padding: 16px 18px;
-      border-radius: 12px;
-      margin: 22px 0;
-    }
-
-    .assinatura {
-      text-align: right;
-      font-family: "Lora", Georgia, serif;
-      font-style: italic;
-      font-size: 1.15em;
-      color: var(--destaque);
-      margin-top: 24px;
-    }
-
-    .rodape {
-      margin-top: 26px;
-      font-size: 0.85em;
-      color: var(--texto-suave);
-    }
-
-    @keyframes aparecer {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .flutuante {
-      position: fixed;
-      bottom: -30px;
-      font-size: 24px;
-      pointer-events: none;
-      z-index: 1;
-      animation: subir 4.5s ease-out forwards;
-    }
-
-    @keyframes subir {
-      0% {
-        transform: translateY(0) scale(0.9);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translateY(-105vh) scale(1.2);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .cartao {
-        padding: 32px 20px;
-      }
-      h1 {
-        font-size: 1.85em;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="acessibilidade" aria-label="Ajustar tamanho da letra">
-    <button class="btn-fonte" id="diminuir" type="button" aria-label="Diminuir letra">A-</button>
-    <button class="btn-fonte" id="aumentar" type="button" aria-label="Aumentar letra">A+</button>
-  </div>
-
-  <main class="cartao">
-    <span class="flor-topo" aria-hidden="true">🌼</span>
-    <p class="subtitulo">Com todo o meu carinho</p>
-    <h1>Feliz Aniversário,<br />Vó Vera!</h1>
-    <p class="intro">
-      Fiz essa página simples, mas com muito amor, para comemorar o seu dia.
-    </p>
-
-    <button class="btn-principal" id="btnAbrir" type="button" aria-expanded="false">
-      Abrir minha cartinha 💌
-    </button>
-
-    <section class="carta" id="carta" aria-live="polite">
-      <div class="divisor"></div>
-
-      <p><strong>Querida Vó Vera,</strong></p>
-
-      <p>
-        Hoje é o seu dia e eu não podia deixar passar em branco. Sei que a gente
-        não tem se falado tanto ultimamente, mas quero que a senhora saiba que
-        <strong>eu estou com muita saudade</strong>.
-      </p>
-
-      <div class="destaque-box">
-        <p style="margin-bottom: 0;">
-          Queria também contar uma novidade boa: agora eu estou trabalhando como
-          <strong>atendente</strong> na mesma empresa que o meu pai, na
-          <strong>Bella Parma</strong>! Tem sido uma fase muito legal e eu
-          queria muito dividir isso com a senhora.
-        </p>
-      </div>
-
-      <p>
-        Desejo que este novo ano de vida traga muita saúde, paz, alegrias e
-        momentos leves ao lado de quem a senhora ama. Que o seu dia seja lindo,
-        cheio de sorriso e de coisas boas.
-      </p>
-
-      <p>
-        Um abraço bem apertado e feliz aniversário!
-      </p>
-
-      <p class="assinatura">
-        Com muito carinho e saudade,<br />
-        sua neta ❤️
-      </p>
-    </section>
-
-    <p class="rodape">Feito especialmente para você, Vó.</p>
-  </main>
-
-  <script>
-    const btnAbrir = document.getElementById("btnAbrir");
-    const carta = document.getElementById("carta");
-
-    btnAbrir.addEventListener("click", () => {
-      const aberta = carta.classList.toggle("aberta");
-      btnAbrir.setAttribute("aria-expanded", aberta);
-      btnAbrir.textContent = aberta ? "Fechar cartinha" : "Abrir minha cartinha 💌";
-
-      if (aberta) {
-        soltarFlores();
-      }
-    });
-
-    function soltarFlores() {
-      const simbolos = ["🌼", "💛", "🌸", "❤️", "✨"];
-      for (let i = 0; i < 14; i++) {
-        setTimeout(() => {
-          const el = document.createElement("span");
-          el.className = "flutuante";
-          el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-          el.style.left = Math.random() * 90 + 5 + "vw";
-          el.style.animationDuration = 3.5 + Math.random() * 2 + "s";
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 5500);
-        }, i * 180);
-      }
-    }
-
-    let escala = 1;
-    const atualizarFonte = () => {
-      document.documentElement.style.setProperty("--escala-fonte", escala.toFixed(2));
-    };
-
-    document.getElementById("aumentar").addEventListener("click", () => {
-      if (escala < 1.35) {
-        escala += 0.1;
-        atualizarFonte();
-      }
-    });
-
-    document.getElementById("diminuir").addEventListener("click", () => {
-      if (escala > 0.85) {
-        escala -= 0.1;
-        atualizarFonte();
-      }
-    });
-  </script>
-</body>
-</html>
