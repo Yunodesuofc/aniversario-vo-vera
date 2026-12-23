@@ -72,7 +72,6 @@
 
     .btn-fonte:focus-visible,
     .btn-principal:focus-visible,
-    .btn-secundario:focus-visible,
     .envelope:focus-visible {
       outline: 3px solid var(--dourado);
       outline-offset: 4px;
@@ -201,25 +200,6 @@
       transform: translateY(-2px);
     }
 
-    .btn-secundario {
-      background: #fbf2e8;
-      color: var(--texto);
-      border: 2px solid var(--borda);
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 0.95em;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: "Nunito", Arial, sans-serif;
-      transition: background 0.2s ease, transform 0.2s ease;
-      margin: 6px;
-    }
-
-    .btn-secundario:hover {
-      background: #f4e4d3;
-      transform: translateY(-1px);
-    }
-
     .divisor {
       width: 90px;
       height: 3px;
@@ -237,11 +217,6 @@
 
     .carta.aberta {
       display: block;
-    }
-
-    .controles-carta {
-      text-align: center;
-      margin-bottom: 18px;
     }
 
     .carta p {
@@ -364,12 +339,6 @@
     <section class="carta" id="carta" aria-live="polite">
       <div class="divisor"></div>
 
-      <div class="controles-carta">
-        <button class="btn-secundario" id="btnOuvir" type="button">
-          🔊 Ouvir a cartinha
-        </button>
-      </div>
-
       <div id="textoCarta">
         <p><strong>Querida Vó,</strong></p>
 
@@ -421,7 +390,6 @@
     const btnAbrir = document.getElementById("btnAbrir");
     const envelope = document.getElementById("envelope");
     const carta = document.getElementById("carta");
-    const btnOuvir = document.getElementById("btnOuvir");
     const btnAbraco = document.getElementById("btnAbraco");
     const msgAbraco = document.getElementById("msgAbraco");
 
@@ -438,10 +406,6 @@
         }, 280);
       } else {
         carta.classList.remove("aberta");
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          btnOuvir.textContent = "🔊 Ouvir a cartinha";
-        }
       }
     }
 
@@ -451,29 +415,6 @@
     btnAbraco.addEventListener("click", () => {
       msgAbraco.classList.add("visivel");
       soltarSimbolos(["❤️", "🤗", "💛", "🌸"], 18);
-    });
-
-    btnOuvir.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        alert("Seu navegador não tem leitura em voz alta disponível.");
-        return;
-      }
-
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        btnOuvir.textContent = "🔊 Ouvir a cartinha";
-        return;
-      }
-
-      const texto = document.getElementById("textoCarta").innerText;
-      const fala = new SpeechSynthesisUtterance(texto);
-      fala.lang = "pt-BR";
-      fala.rate = 0.9;
-      fala.onend = () => {
-        btnOuvir.textContent = "🔊 Ouvir a cartinha";
-      };
-      btnOuvir.textContent = "⏹️ Parar leitura";
-      window.speechSynthesis.speak(fala);
     });
 
     function soltarSimbolos(simbolos, quantidade) {
